@@ -103,7 +103,7 @@ For cookie authentication, export your browser cookies to `cookie.json` (see [Ho
 #### Option A: Run pre-built GHCR Image (No git clone needed)
 
 ```bash
-docker run -d --name gemini-web2api -p 8081:8081 ghcr.io/ikhsan3adi/gemini-web2api:latest
+docker run -d --name gemini-web2api -p 8081:8081 ghcr.io/gidomain/gemini-web2api:latest
 ```
 
 #### Option B: Build and run locally

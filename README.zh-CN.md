@@ -104,7 +104,7 @@ cp config.example.json config.json
 #### 选项 A：运行预构建的 GHCR 映像（无需 git 克隆）
 
 ```bash
-docker run -d --name gemini-web2api -p 8081:8081 ghcr.io/ikhsan3adi/gemini-web2api:latest
+docker run -d --name gemini-web2api -p 8081:8081 ghcr.io/gidomain/gemini-web2api:latest
 ```
 
 #### 选项 B：本地构建并运行

@@ -4,22 +4,39 @@ on:
   push:
     branches:
       - main
+    paths:
+      - README.md
+      - .github/actions/markdown-translator/**
+      - .github/workflows/translate-readme.yml
+
+permissions:
+  contents: write
 
 jobs:
-  build:
+  translate:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Node.js
-        uses: actions/setup-node@v7
-        with:
-          node-version: 20.x
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Adding README translations
-        uses: ikhsan3adi/markdown-translator@v3
+      - name: Translate README to Simplified Chinese
+        uses: ./.github/actions/markdown-translator
         with:
-          LANG: zh-CN
-          FILES: |-
-            README.md
+          api_key: ${{ secrets.GEMINI_API_KEY }}
+          model: gemini-3.8-flash
+          source_file: README.md
+          target_file: README.zh-CN.md
+          target_language: Simplified Chinese
+
+      - name: Commit translation if changed
+        run: |
+          if git diff --quiet -- README.zh-CN.md; then
+            echo "README.zh-CN.md is already up to date."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.zh-CN.md
+          git commit -m "docs: update Chinese README [skip ci]"
+          git push

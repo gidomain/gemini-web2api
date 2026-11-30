@@ -1,0 +1,27 @@
+name: Markdown Translator
+description: Translate a Markdown file with the Gemini API
+
+inputs:
+  api_key:
+    description: Gemini API key
+    required: true
+  model:
+    description: Gemini model used for translation
+    required: false
+    default: gemini-3.8-flash
+  source_file:
+    description: Markdown file to translate
+    required: false
+    default: README.md
+  target_file:
+    description: Path to write the translated Markdown file
+    required: false
+    default: README.zh-CN.md
+  target_language:
+    description: Target language for the translation
+    required: false
+    default: Simplified Chinese
+
+runs:
+  using: node24
+  main: index.js
